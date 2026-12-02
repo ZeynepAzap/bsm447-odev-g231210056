@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, Linking, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, Linking, Share, StyleSheet } from 'react-native';
 
 export default function DetailScreen({ route }) {
   // Liste ekranından gönderilen üniversite kaydını parametreden alıyoruz
@@ -7,6 +7,17 @@ export default function DetailScreen({ route }) {
   // "Web sitesini aç" düğmesi: ilk web adresini telefonun tarayıcısında açar
   const openWebsite = () => {
     Linking.openURL(university.web_pages[0]);
+  };
+
+  // "Paylaş" düğmesi: telefonun paylaşım menüsünü açar (WhatsApp, e-posta vb.)
+  const shareUniversity = () => {
+    // Paylaşılacak metin: üniversite adı, ülke ve web sitesi alt alta
+    const message =
+      university.name + '\n' +
+      'Ülke: ' + university.country + '\n' +
+      'Web sitesi: ' + (university.web_pages[0] || '-');
+
+    Share.share({ message: message });
   };
 
   return (
@@ -33,6 +44,11 @@ export default function DetailScreen({ route }) {
           <Text style={styles.buttonText}>Web sitesini aç</Text>
         </TouchableOpacity>
       ) : null}
+
+      {/* Paylaş düğmesi */}
+      <TouchableOpacity style={styles.button} onPress={shareUniversity}>
+        <Text style={styles.buttonText}>Paylaş</Text>
+      </TouchableOpacity>
     </View>
   );
 }
