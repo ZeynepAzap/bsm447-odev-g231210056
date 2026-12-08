@@ -31,14 +31,15 @@ export default function SavedScreen({ navigation }) {
             Tercih listen boş. Liste ekranından bir üniversiteyi açıp "Kaydet"e basabilirsin.
           </Text>
         }
-        renderItem={({ item }) => (
+        // index 0'dan başlar; ekranda 1., 2., 3. diye göstermek için +1
+        renderItem={({ item, index }) => (
           <View style={styles.row}>
             {/* Detay, App.js'teki ana Stack'te; sekmeden de aynı adla açılıyor */}
             <TouchableOpacity
               style={styles.info}
               onPress={() => navigation.navigate('Detay', { university: item })}
             >
-              <Text style={styles.name}>{item.name}</Text>
+              <Text style={styles.name}>{index + 1}. {item.name}</Text>
               <Text style={styles.sub}>{item.domains[0]}</Text>
             </TouchableOpacity>
             {/* Her satırın yanında ayrı Çıkar düğmesi */}
