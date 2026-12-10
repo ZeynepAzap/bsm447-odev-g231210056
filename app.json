@@ -1,21 +1,22 @@
 {
   "expo": {
-    "name": "UniversiteRehberiHollanda",
-    "slug": "UniversiteRehberiHollanda",
+    "name": "Tercih Hollanda",
+    "slug": "TercihHollanda",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1B2A3A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "package": "com.zeynepazap.tercihhollanda"
     },
     "web": {
       "favicon": "./assets/favicon.png"

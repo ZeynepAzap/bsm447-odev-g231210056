@@ -1,7 +1,7 @@
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { useColorScheme } from 'react-native';
+import { useColorScheme, View, Text, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import ListScreen from './screens/ListScreen';
 import DetailScreen from './screens/DetailScreen';
@@ -9,6 +9,22 @@ import SavedScreen from './screens/SavedScreen';
 import { useColors } from './theme';
 
 const Tab = createBottomTabNavigator();
+
+// Liste ekranının başlığı: solda uygulama ikonu, yanında yazı
+function ListeBasligi() {
+  const colors = useColors();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <Image
+        source={require('./assets/icon.png')}
+        style={{ width: 28, height: 28, borderRadius: 7, marginRight: 8 }}
+      />
+      <Text style={{ color: colors.headerText, fontSize: 18, fontWeight: '600' }}>
+        Tercih Hollanda
+      </Text>
+    </View>
+  );
+}
 const Stack = createNativeStackNavigator();
 
 // Alt sekmeler: Liste ve Tercih listem
@@ -21,9 +37,9 @@ function Tabs() {
         headerStyle: { backgroundColor: colors.header },
         headerTintColor: colors.headerText, // başlık yazısının rengi
         tabBarStyle: { backgroundColor: colors.header },
-        tabBarActiveTintColor: colors.accent, // seçili sekme hardal sarısı
+        tabBarActiveTintColor: colors.accent, // seçili sekme sarı
         tabBarInactiveTintColor: colors.textLight, // diğer sekme gri
-        // Her sekmeye kendi ikonu: seçiliyken dolu, değilken çizgili
+        // Her sekmeye kendi ikonu: seçiliyken dolu
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
           if (route.name === 'Liste') {
@@ -35,7 +51,7 @@ function Tabs() {
         },
       })}
     >
-      <Tab.Screen name="Liste" component={ListScreen} options={{ title: 'Hollanda Üniversiteleri', tabBarLabel: 'Liste' }} />
+      <Tab.Screen name="Liste" component={ListScreen} options={{ title: 'Tercih Hollanda', headerTitle: () => <ListeBasligi />, tabBarLabel: 'Liste' }} />
       <Tab.Screen name="Tercih listem" component={SavedScreen} />
     </Tab.Navigator>
   );
