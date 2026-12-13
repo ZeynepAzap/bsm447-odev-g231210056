@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { ScrollView, View, Text, TouchableOpacity, Linking, Share, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { isKayitli, ekle, cikar } from '../storage/tercihListesi';
-import { useColors } from '../theme';
+import { useColors, buttonColors } from '../theme';
 
 export default function DetailScreen({ route }) {
   const colors = useColors(); // açık/koyu moda göre renkler
@@ -69,24 +69,24 @@ export default function DetailScreen({ route }) {
 
       {/* Web sitesi varsa düğmeyi göster */}
       {university.web_pages.length > 0 ? (
-        <TouchableOpacity style={[styles.button, { backgroundColor: '#E9B44C' }]} onPress={openWebsite}>
-          <Ionicons name="globe-outline" size={20} color="#1B2A3A" />
+        <TouchableOpacity style={[styles.button, { backgroundColor: buttonColors.web }]} onPress={openWebsite}>
+          <Ionicons name="globe-outline" size={20} color={buttonColors.text} />
           <Text style={styles.buttonText}>Web sitesini aç</Text>
         </TouchableOpacity>
       ) : null}
 
       {/* Paylaş düğmesi */}
-      <TouchableOpacity style={[styles.button, { backgroundColor: '#6FB3A8' }]} onPress={shareUniversity}>
-        <Ionicons name="share-social-outline" size={20} color="#1B2A3A" />
+      <TouchableOpacity style={[styles.button, { backgroundColor: buttonColors.share }]} onPress={shareUniversity}>
+        <Ionicons name="share-social-outline" size={20} color={buttonColors.text} />
         <Text style={styles.buttonText}>Paylaş</Text>
       </TouchableOpacity>
 
       {/* Kaydet / Çıkar düğmesi: kayıtlıysa pembe "Çıkar", değilse turuncu "Kaydet" */}
       <TouchableOpacity
-        style={[styles.button, { backgroundColor: kayitli ? '#E5737A' : '#F36C21' }]}
+        style={[styles.button, { backgroundColor: kayitli ? buttonColors.remove : buttonColors.save }]}
         onPress={toggleKayit}
       >
-        <Ionicons name={kayitli ? 'heart-dislike' : 'heart'} size={20} color="#1B2A3A" />
+        <Ionicons name={kayitli ? 'heart-dislike' : 'heart'} size={20} color={buttonColors.text} />
         <Text style={styles.buttonText}>
           {kayitli ? 'Tercih listemden çıkar' : 'Tercih listeme kaydet'}
         </Text>
@@ -109,5 +109,5 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 10,
   },
-  buttonText: { color: '#1B2A3A', fontWeight: 'bold', fontSize: 16, marginLeft: 8 },
+  buttonText: { color: buttonColors.text, fontWeight: 'bold', fontSize: 16, marginLeft: 8 },
 });

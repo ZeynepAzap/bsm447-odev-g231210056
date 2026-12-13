@@ -3,7 +3,7 @@ import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native
 import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { getTercihListesi, cikar } from '../storage/tercihListesi';
-import { useColors, iconColors } from '../theme';
+import { useColors, iconColors, buttonColors } from '../theme';
 
 export default function SavedScreen({ navigation }) {
   const colors = useColors(); // açık/koyu moda göre renkler
@@ -41,8 +41,8 @@ export default function SavedScreen({ navigation }) {
         // index 0'dan başlar; ekranda 1, 2, 3 diye göstermek için +1
         renderItem={({ item, index }) => (
           <View style={[styles.row, { backgroundColor: colors.card }]}>
-            {/* Sıra numarası, Liste'deki gibi renkli kanal evi kutusunda */}
-            <View style={[styles.icon, { backgroundColor: iconColors[index % 5] }]}>
+            {/* Sıra numarası, Liste'deki gibi renkli kutuda */}
+            <View style={[styles.icon, { backgroundColor: iconColors[index % iconColors.length] }]}>
               <Text style={styles.iconText}>{index + 1}</Text>
             </View>
 
@@ -69,7 +69,7 @@ export default function SavedScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   row: {
-    flexDirection: 'row', // numara solda, bilgi ortada, düğme sağda
+    flexDirection: 'row', 
     alignItems: 'center',
     marginHorizontal: 12,
     marginBottom: 8,
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   icon: {
     width: 40,
     height: 40,
-    borderTopLeftRadius: 12, // kanal evi çatısı gibi
+    borderTopLeftRadius: 12, 
     borderTopRightRadius: 12,
     borderBottomLeftRadius: 3,
     borderBottomRightRadius: 3,
@@ -87,11 +87,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 12,
   },
-  iconText: { color: '#1B2A3A', fontWeight: 'bold', fontSize: 18 },
+  iconText: { color: buttonColors.text, fontWeight: 'bold', fontSize: 18 },
   info: { flex: 1, marginRight: 8 }, // kalan genişliği bilgi alanı kaplasın
   name: { fontSize: 16, fontWeight: 'bold' },
-  removeBtn: { backgroundColor: '#E5737A', paddingVertical: 6, paddingHorizontal: 12, borderRadius: 8 },
-  removeText: { color: '#1B2A3A', fontWeight: 'bold' },
+  removeBtn: { backgroundColor: buttonColors.remove, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 8 },
+  removeText: { color: buttonColors.text, fontWeight: 'bold' },
   emptyBox: { alignItems: 'center', marginTop: 60, paddingHorizontal: 24 },
   empty: { textAlign: 'center', marginTop: 12 },
 });

@@ -9,7 +9,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useColors, iconColors } from '../theme';
+import { useColors, iconColors, buttonColors } from '../theme';
 
 const API_URL =
   'https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json';
@@ -25,7 +25,7 @@ export default function ListScreen({ navigation }) {
     fetch(API_URL)
       .then((response) => response.json())
       .then((data) => {
-        // 10 binden fazla kayıttan sadece Hollanda (NL) olanları al
+        // sadece Hollanda (NL) kayıtlarını al
         const nl = data.filter((item) => item.alpha_two_code === 'NL');
         setUniversities(nl);
       })
@@ -70,13 +70,13 @@ export default function ListScreen({ navigation }) {
             style={[styles.row, { backgroundColor: colors.card }]}
             onPress={() => navigation.navigate('Detay', { university: item })}
           >
-            {/* Kanal evi ikonu: rengi sıraya göre iconColors dizisinden gelir.
-                % 5 → 5 renk bitince baştan başlar (0,1,2,3,4,0,1,...) */}
-            <View style={[styles.icon, { backgroundColor: iconColors[index % 5] }]}>
+            {/* Renk sıraya göre iconColors dizisinden gelir.
+                % iconColors.length → renkler bitince baştan başlar (0,1,2,3,4,0,1,...) */}
+            <View style={[styles.icon, { backgroundColor: iconColors[index % iconColors.length] }]}>
               <Text style={styles.iconText}>{item.name[0]}</Text>
             </View>
 
-            {/* Ortada ad, alan adı ve şehir; flex: 1 kalan genişliği kaplar */}
+            {/* Ortada ad, alan adı ve şehir */}
             <View style={styles.info}>
               <Text style={[styles.name, { color: colors.text }]}>{item.name}</Text>
               <Text style={{ color: colors.textLight }}>{item.domains[0]}</Text>
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   icon: {
     width: 40,
     height: 40,
-    borderTopLeftRadius: 12, // üstü yuvarlak, altı düz: kanal evi çatısı gibi
+    borderTopLeftRadius: 12, 
     borderTopRightRadius: 12,
     borderBottomLeftRadius: 3,
     borderBottomRightRadius: 3,
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 12,
   },
-  iconText: { color: '#1B2A3A', fontWeight: 'bold', fontSize: 18 },
+  iconText: { color: buttonColors.text, fontWeight: 'bold', fontSize: 18 },
   info: { flex: 1 },
   name: { fontSize: 16, fontWeight: 'bold' },
 });
