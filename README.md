@@ -18,6 +18,17 @@ BSM447 Mobil Uygulama Geliştirme dönem ödevi.
 
 Veri uygulama açılınca bu adresten bir kez çekilir, içinden yalnızca Hollanda (`NL`) kayıtları süzülür ve state'te tutulur. JSON projeye kopyalanmamıştır.
 
+## Ekran görüntüleri
+
+| Liste | Detay | Tercih listem |
+|---|---|---|
+| <img src="screenshots/liste.png" width="250"> | <img src="screenshots/detay.png" width="250"> | <img src="screenshots/tercih-listem.png" width="250"> |
+
+## APK ve ekran kaydı
+
+- **APK:** [APK'yı indir (Expo EAS build)](https://expo.dev/accounts/zeynepazap/projects/TercihHollanda/builds/723d9650-e7bc-4b19-8a37-c9ec9322be60)
+- **Ekran kaydı (üç ekran):** [Videoyu izle (Google Drive)](https://drive.google.com/file/d/1PZTbWLFv853Pipq3oT9YPmLpsr4rN9sJ/view?usp=sharing)
+
 ## Özellikler
 
 - **Liste:** Hollanda üniversiteleri FlatList ile listelenir. Her satırda ad, alan adı (`domains[0]`) ve varsa il (`state-province`) görünür. Veri gelirken "Yükleniyor..." göstergesi döner.
