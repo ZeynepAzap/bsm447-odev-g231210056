@@ -27,7 +27,7 @@ Veri uygulama açılınca bu adresten bir kez çekilir, içinden yalnızca Holla
 ## APK ve ekran kaydı
 
 - **APK:** [APK'yı indir (Expo EAS build)](https://expo.dev/accounts/zeynepazap/projects/TercihHollanda/builds/723d9650-e7bc-4b19-8a37-c9ec9322be60)
-- **Ekran kaydı (üç ekran):** [Videoyu izle (Google Drive)](https://drive.google.com/file/d/1PZTbWLFv853Pipq3oT9YPmLpsr4rN9sJ/view?usp=sharing)
+- **Ekran kaydı:** [Videoyu izle (Google Drive)](https://drive.google.com/file/d/1PZTbWLFv853Pipq3oT9YPmLpsr4rN9sJ/view?usp=sharing)
 
 ## Özellikler
 
